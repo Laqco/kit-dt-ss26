@@ -20,7 +20,7 @@ jobs:
 
       - name: Compile PDFs # texinputs is in .. -.-
         run: |
-          for texfile in Tut*/*.tex
+          for texfile in Tut*/Tut*.tex
           do
             mv $texfile ${texfile/.tex/_anim.tex}
             animfile=${texfile#*/}
