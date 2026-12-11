@@ -66,3 +66,13 @@
         \global\let\Vdim\undefined
     \end{tikzpicture}
 }
+
+% skip missing images (Tut11/material/memes)
+\let\originalincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+    \IfFileExists{#2}{%
+        \originalincludegraphics[#1]{#2}%
+    }{%
+        \PackageWarning{graphicx}{File #2 not found, skipping}%
+    }%
+}
